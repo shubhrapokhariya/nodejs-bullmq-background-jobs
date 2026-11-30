@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: bakery
+      POSTGRES_PASSWORD: bakery
+      POSTGRES_DB: bakery
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bakery -d bakery"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.12-alpine
+    # BullMQ expects Redis to never evict keys, and recommends AOF persistence in production.
+    command:
+      [
+        "redis-server",
+        "--maxmemory-policy",
+        "noeviction",
+        "--appendonly",
+        "yes",
+      ]
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # The lab runs inside Linux so SIGTERM and SIGKILL behave the same on
+  # Windows, macOS and Linux hosts. Start it with:
+  #   docker compose run --rm lab
+  lab:
+    image: node:22.23.5-bookworm-slim
+    profiles: ["lab"]
+    working_dir: /app
+    environment:
+      DATABASE_URL: postgres://bakery:bakery@postgres:5432/bakery
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - .:/app
+      - lab_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command:
+      [
+        "sh",
+        "-c",
+        "if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi && npm run verify",
+      ]
+
+volumes:
+  lab_node_modules:

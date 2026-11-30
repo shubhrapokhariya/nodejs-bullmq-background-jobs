@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui, sans-serif" font-size="15">
+  <rect width="900" height="300" fill="#fff8ee"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#3b2412">How Maya got charged twice</text>
+  <line x1="60" y1="150" x2="840" y2="150" stroke="#3b2412" stroke-width="3"/>
+  <g fill="#3b2412" text-anchor="middle">
+    <circle cx="120" cy="150" r="10" fill="#ffe3b8" stroke="#3b2412" stroke-width="2"/>
+    <text x="120" y="120">Worker asks</text><text x="120" y="188" font-size="13">"charge 1200"</text>
+    <circle cx="300" cy="150" r="10" fill="#e6f6dc" stroke="#3b2412" stroke-width="2"/>
+    <text x="300" y="120">Provider charges</text><text x="300" y="188" font-size="13">money moves</text>
+    <circle cx="480" cy="150" r="10" fill="#ffd0d0" stroke="#3b2412" stroke-width="2"/>
+    <text x="480" y="120">Answer is lost</text><text x="480" y="188" font-size="13">or worker dies</text>
+    <circle cx="660" cy="150" r="10" fill="#ffe3b8" stroke="#3b2412" stroke-width="2"/>
+    <text x="660" y="120">Retry runs</text><text x="660" y="188" font-size="13">no memory of step 2</text>
+    <circle cx="820" cy="150" r="10" fill="#ffd0d0" stroke="#3b2412" stroke-width="2"/>
+    <text x="820" y="120">Second charge</text>
+  </g>
+  <text x="450" y="250" text-anchor="middle" font-size="14" fill="#6b4a2b">With an idempotency key, the retry gets the first result back instead of a second charge.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="system-ui, sans-serif" font-size="15">
+  <rect width="900" height="360" fill="#fff8ee"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#3b2412">Behind the bakery counter</text>
+  <g stroke="#3b2412" stroke-width="2" fill="#ffe3b8">
+    <rect x="30" y="110" width="140" height="80" rx="10"/>
+    <rect x="215" y="110" width="140" height="80" rx="10"/>
+    <rect x="400" y="110" width="140" height="80" rx="10"/>
+    <rect x="585" y="110" width="140" height="80" rx="10"/>
+    <rect x="215" y="240" width="140" height="80" rx="10" fill="#d9ecff"/>
+    <rect x="740" y="240" width="130" height="80" rx="10" fill="#e6f6dc"/>
+  </g>
+  <g fill="#3b2412" text-anchor="middle">
+    <text x="100" y="146">Counter</text><text x="100" y="168" font-size="13">API</text>
+    <text x="285" y="146">Order book</text><text x="285" y="168" font-size="13">PostgreSQL</text>
+    <text x="470" y="146">Ticket rail</text><text x="470" y="168" font-size="13">BullMQ + Redis</text>
+    <text x="655" y="146">Kitchen helper</text><text x="655" y="168" font-size="13">Worker</text>
+    <text x="285" y="276">Outbox</text><text x="285" y="298" font-size="13">saved with the order</text>
+    <text x="805" y="276">Payment desk</text><text x="805" y="298" font-size="13">fake provider</text>
+  </g>
+  <g stroke="#3b2412" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M170 150 H213"/><path d="M355 150 H398"/><path d="M540 150 H583"/>
+    <path d="M285 190 V238"/><path d="M355 280 L440 195" stroke-dasharray="6 5"/>
+    <path d="M725 150 H780 V238" />
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3b2412"/></marker></defs>
+  <text x="450" y="345" text-anchor="middle" font-size="13" fill="#6b4a2b">Solid arrows: the plain path. Dashed arrow: with an outbox, a dispatcher publishes the job.</text>
+</svg>

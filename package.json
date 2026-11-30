@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-bullmq-background-jobs",
+  "version": "1.0.0",
+  "description": "A failure-injection lab for reliable background jobs in Node.js with BullMQ, PostgreSQL and a fake payment provider.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node run-all.mjs",
+    "exp1": "node experiments/01-duplicate-delivery.mjs",
+    "exp2": "node experiments/02-retries-and-backoff.mjs",
+    "exp3": "node experiments/03-paid-twice.mjs",
+    "exp4": "node experiments/04-outbox.mjs",
+    "exp5": "node experiments/05-last-cake-slot.mjs",
+    "exp6": "node experiments/06-shutdown.mjs",
+    "exp7": "node experiments/07-deadline.mjs",
+    "test:provider": "node src/provider.selftest.mjs"
+  },
+  "dependencies": {
+    "bullmq": "6.7.10",
+    "ioredis": "6.1.0",
+    "pg": "8.23.1"
+  }
+}
